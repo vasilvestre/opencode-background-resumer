@@ -1,0 +1,45 @@
+{
+  "name": "@vasilvestre/opencode-background-resumer",
+  "version": "0.1.0",
+  "description": "Resumes an idle OpenCode v2 session once its background subagents finish.",
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "subagent",
+    "background",
+    "idle",
+    "orchestrator"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "vasilvestre",
+    "url": "https://github.com/vasilvestre"
+  },
+  "homepage": "https://github.com/vasilvestre/opencode-background-resumer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vasilvestre/opencode-background-resumer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vasilvestre/opencode-background-resumer/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test index.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
