@@ -58,6 +58,17 @@ test('resumes once after background subagents drain', async () => {
   assert.equal(h.synthetic[0].sessionID, 's1')
 })
 
+test('reports the peak count when the drain is staggered', async () => {
+  const h = await harness()
+  await h.fire([sub('s1'), sub('s1'), sub('s1')])
+  await h.fire([sub('s1'), sub('s1')])
+  await h.fire([sub('s1')])
+  assert.equal(h.synthetic.length, 0, 'must not resume until the last one drains')
+  await h.fire([])
+  assert.equal(h.synthetic.length, 1)
+  assert.match(h.synthetic[0].text, /3 background subagents finished/)
+})
+
 test('does not resume when there was no background work', async () => {
   const h = await harness()
   await h.fire([])

@@ -84,10 +84,12 @@ export default {
         if (running > 0) {
           // Turn is not over. Remember the background work and wait for it to
           // drain. Keep the resume counter, it only moves on an actual resume.
+          // Keep the peak count: a staggered drain would otherwise report the
+          // last remaining item, not the total launched.
           await ctx.storage.set(STATE_KEY + sessionID, {
             ...state,
             pending: true,
-            running,
+            running: Math.max(state.running, running),
           })
           return
         }
