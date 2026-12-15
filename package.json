@@ -1,6 +1,6 @@
 {
   "name": "@vasilvestre/opencode-background-resumer",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Resumes an idle OpenCode v2 session once its background subagents finish.",
   "keywords": [
     "opencode",
@@ -33,6 +33,9 @@
     "README.md",
     "LICENSE"
   ],
+  "dependencies": {
+    "@vasilvestre/opencode-plugin-kit": "^0.1.1"
+  },
   "scripts": {
     "test": "node --test index.test.mjs"
   },

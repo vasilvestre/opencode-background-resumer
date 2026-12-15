@@ -11,6 +11,8 @@
 // The handler runs inside the session runner. It never throws: a broken lookup
 // must not stop the session from going idle.
 
+import { makeLogger } from '@vasilvestre/opencode-plugin-kit'
+
 const DEFAULT_MAX_RESUMES = 5
 const STATE_KEY = 'background:'
 
@@ -68,6 +70,7 @@ export { countFor, isMine, readState, resumeText }
 export default {
   id: 'vasilvestre.opencode-background-resumer',
   async setup(ctx) {
+    const log = makeLogger('opencode-background-resumer', ctx.options ?? ctx?.options)
     const maxResumes = Number.isInteger(ctx.options?.maxResumes)
       ? ctx.options.maxResumes
       : DEFAULT_MAX_RESUMES
@@ -103,6 +106,7 @@ export default {
           count: state.count + 1,
         })
 
+        log('resume', { running: state.running })
         await ctx.session.synthetic({
           sessionID,
           text: resumeText(state.running),

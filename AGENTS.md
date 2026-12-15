@@ -11,7 +11,7 @@ It registers one session hook. On the `experimental.idle` event it checks the
 session, it records the state and waits. On the next idle with an empty
 `background`, it resumes the session once so the agent collects the results.
 
-The plugin is one file, `index.js`, with no build step and no dependency.
+The plugin is one file, `index.js`, with no build step and one dependency: `@vasilvestre/opencode-plugin-kit`.
 
 ## Layout
 
@@ -39,8 +39,8 @@ The resume primitive is `ctx.session.synthetic({ sessionID, text, metadata })`.
 - **Fail silent.** The handler is wrapped in `try` and `catch`, and the catch
   swallows. A throwing session hook breaks the session from going idle. Never
   remove the wrapper.
-- **No dependency.** The plugin imports nothing. Adding a package to a small
-  plugin is a cost the user pays on every install.
+- **Only the kit dependency.** The plugin imports `@vasilvestre/opencode-plugin-kit`.
+  Adding another package to a small plugin is a cost the user pays on every install.
 - **One resume per background round.** `pending` flips to `false` on resume, so
   a session that got its nudge and stopped again is not re-nudged until it
   launches new background work.
