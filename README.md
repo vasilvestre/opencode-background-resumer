@@ -1,11 +1,24 @@
 # opencode-background-resumer
 
-Resumes an idle OpenCode v2 session once its background subagents finish.
+> **Deprecated on OpenCode v2.4 and later.** OpenCode delivers native `<background-result>` messages to the parent and wakes it to continue. This plugin can then send a duplicate continuation. Remove it when you upgrade.
+>
+> Keep this plugin only on OpenCode v2 releases older than v2.4.
 
-An orchestrator that launches subagents with `background=true` then ends its
-turn is never woken to collect their results. The subagents finish and the
-turn stays dead. This plugin sends the session back when the background work
-drains.
+## Migrate to native delivery
+
+1. Remove either `@vasilvestre/opencode-background-resumer` or `"./plugins/opencode-background-resumer"` from `plugins` in `opencode.jsonc`.
+2. If `install.mjs` created a local link, remove it:
+
+   ```sh
+   rm ~/.config/opencode/plugins/opencode-background-resumer
+   ```
+
+3. Run `/reload` if OpenCode still has the plugin loaded.
+4. Launch subagents normally. Native `<background-result>` delivery wakes the parent to collect the results.
+
+## Legacy behavior
+
+On OpenCode v2 releases older than v2.4, an orchestrator that launches subagents with `background=true` then ends its turn is never woken to collect their results. The subagents finish and the turn stays dead. This plugin sends the session back when the background work drains.
 
 ```text
 background-resumer: 2 background subagents finished.
@@ -13,7 +26,7 @@ background-resumer: 2 background subagents finished.
 Collect their results and continue the task.
 ```
 
-## Install
+## Legacy install
 
 ```sh
 opencode plugin add @vasilvestre/opencode-background-resumer
@@ -27,7 +40,7 @@ Or add it to `opencode.jsonc`:
 }
 ```
 
-Requires OpenCode 2. The plugin has no dependency.
+Requires OpenCode 2 older than v2.4. The plugin has no dependency.
 
 ## What it does
 
