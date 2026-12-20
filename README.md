@@ -9,14 +9,8 @@ Wakes the parent session when background subagents finish, on OpenCode v2 releas
 ## Migrate to native delivery
 
 1. Remove either `@vasilvestre/opencode-background-resumer` or `"./plugins/opencode-background-resumer"` from `plugins` in `opencode.jsonc`.
-2. If `install.mjs` created a local link, remove it:
-
-   ```sh
-   rm ~/.config/opencode/plugins/opencode-background-resumer
-   ```
-
-3. Run `/reload` if OpenCode still has the plugin loaded.
-4. Launch subagents normally. Native `<background-result>` delivery wakes the parent to collect the results.
+2. Run `/reload` if OpenCode still has the plugin loaded.
+3. Launch subagents normally. Native `<background-result>` delivery wakes the parent to collect the results.
 
 ## Legacy behavior
 
