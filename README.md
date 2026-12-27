@@ -4,6 +4,8 @@ Wakes the parent session when background subagents finish, on OpenCode v2 releas
 
 This project is not built by the OpenCode team and is not affiliated with it in any way.
 
+Only OpenCode v2 is supported. OpenCode v1 is not.
+
 > **Deprecated on OpenCode v2.4 and later.** OpenCode delivers native `<background-result>` messages to the parent and wakes it to continue. This plugin can then send a duplicate continuation. Remove it when you upgrade.
 >
 > Keep this plugin only on OpenCode v2 releases older than v2.4.
